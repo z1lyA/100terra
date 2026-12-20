@@ -1,0 +1,143 @@
+import type { GeoCard } from '../types/card';
+
+/**
+ * Static fallback snapshot modeled after NASA EONET natural events.
+ * Keeping this bundled ensures zero-latency, offline-safe demos;
+ * a scheduled GitHub Actions workflow can overwrite this file daily later.
+ */
+export const EONET_SNAPSHOT_DATE = '2026-12-19';
+
+export const LIVE_EVENT_CARDS: GeoCard[] = [
+  {
+    id: 'live-etna-2026',
+    pack: 'live',
+    name: '埃特纳火山活动',
+    englishName: 'Mount Etna Thermal Anomaly',
+    region: '西西里岛',
+    country: '意大利',
+    category: '实时火山',
+    rarity: 'SSR',
+    coords: [14.999, 37.751],
+    zoom: 11.4,
+    pitch: 48,
+    bearing: -24,
+    tagline: '欧洲最活跃的盾状—层状复合火山，持续释放热异常信号。',
+    description:
+      '基于 NASA EONET 事件结构封装的静态示例快照：南东火口间歇喷发形成熔岩流与火山灰羽流，遥感热红外波段可清晰捕捉高温点。',
+    tags: ['EONET 示例', '火山活动', '热异常'],
+    metrics: {
+      scale: { score: 62, value: '火山基座面积约 1,190 km²', source: 'INGV' },
+      relief: { score: 70, value: '海拔约 3,357 m', source: 'INGV' },
+      isolation: { score: 24, value: '距卡塔尼亚约 30 km', source: 'OpenStreetMap' },
+      extremity: { score: 86, value: '高频喷发与熔岩流风险', source: 'NASA EONET' },
+      antiquity: { score: 52, value: '喷发史逾 50 万年', source: 'USGS' },
+      humanity: { score: 80, value: '火山肥土农业与世界遗产', source: 'UNESCO' },
+    },
+    radiusKm: 10,
+    timeRange: {
+      start: '2026-12-01',
+      end: 'present',
+      label: '快照事件 · 2026-12',
+    },
+    dataSource: 'NASA EONET (静态快照示例)',
+  },
+  {
+    id: 'live-kilauea-2026',
+    pack: 'live',
+    name: '基拉韦厄火山监测',
+    englishName: 'Kilauea Volcanic Activity',
+    region: '夏威夷大岛',
+    country: '美国',
+    category: '实时火山',
+    rarity: 'SR',
+    coords: [-155.2834, 19.4069],
+    zoom: 11.8,
+    pitch: 40,
+    bearing: 16,
+    tagline: '太平洋热点柱正上方持续呼吸的玄武岩熔岩湖。',
+    description:
+      'EONET 快照示例：基拉韦厄的哈雷茂茂火口在近年来多次出现熔岩喷泉与地表形变，是 InSAR 形变监测和火山遥感的明星靶区。',
+    tags: ['EONET 示例', '热点火山', 'InSAR'],
+    metrics: {
+      scale: { score: 58, value: '盾状火山陆上面积约 1,430 km²', source: 'USGS HVO' },
+      relief: { score: 42, value: '海拔约 1,247 m', source: 'USGS HVO' },
+      isolation: { score: 90, value: '孤悬中太平洋，距大陆 > 3,800 km', source: 'Natural Earth' },
+      extremity: { score: 82, value: '高频火山气体与熔岩流', source: 'NASA EONET' },
+      antiquity: { score: 48, value: '约 21–28 万年前升出海面', source: 'USGS' },
+      humanity: { score: 66, value: '原住民信仰与现代监测台', source: 'NPS' },
+    },
+    radiusKm: 8,
+    timeRange: {
+      start: '2026-12-05',
+      end: 'present',
+      label: '快照事件 · 2026-12',
+    },
+    dataSource: 'NASA EONET (静态快照示例)',
+  },
+  {
+    id: 'live-sahara-dust-2026',
+    pack: 'live',
+    name: '撒哈拉沙尘羽流走廊',
+    englishName: 'Saharan Dust Plume Corridor',
+    region: '博德莱洼地',
+    country: '乍得',
+    category: '实时沙尘',
+    rarity: 'R',
+    coords: [17.0, 16.9],
+    zoom: 8.6,
+    pitch: 18,
+    bearing: 10,
+    tagline: '地球最大的单一沙尘发射源，把磷质微尘吹向亚马孙雨林。',
+    description:
+      'EONET 快照示例：博德莱洼地位于提贝斯提山与恩内迪高原之间的风道出口，强风卷起的古湖硅藻尘埃横跨大西洋滋养热带雨林。',
+    tags: ['EONET 示例', '沙尘气溶胶', '跨洋输送'],
+    metrics: {
+      scale: { score: 92, value: '影响范围跨越大西洋数千公里', source: 'NASA MODIS' },
+      relief: { score: 20, value: '海拔约 155 m 的封闭洼地', source: 'SRTM DEM' },
+      isolation: { score: 96, value: '地球最偏远荒漠核心之一', source: 'Natural Earth' },
+      extremity: { score: 90, value: '每年约百天强沙尘暴', source: '气象卫星' },
+      antiquity: { score: 58, value: '古乍得湖干涸遗迹', source: '古气候研究' },
+      humanity: { score: 16, value: '极少常住人口', source: 'Natural Earth' },
+    },
+    radiusKm: 70,
+    timeRange: {
+      start: '2026-12-10',
+      end: 'present',
+      label: '快照事件 · 2026-12',
+    },
+    dataSource: 'NASA EONET (静态快照示例)',
+  },
+  {
+    id: 'live-kamchatka-2026',
+    pack: 'live',
+    name: '堪察加克柳切夫火山群',
+    englishName: 'Klyuchevskaya Sopka Activity',
+    region: '堪察加半岛',
+    country: '俄罗斯',
+    category: '实时火山',
+    rarity: 'UR',
+    coords: [160.638, 56.057],
+    zoom: 10.6,
+    pitch: 54,
+    bearing: -18,
+    tagline: '环太平洋火环北端的冰雪巨人，灰柱直冲平流层边缘。',
+    description:
+      'EONET 快照示例：欧亚大陆最高活火山，常年被积雪冰川覆盖，喷发时黑白火山灰与蓝白雪坡在遥感图像上形成极端对比。',
+    tags: ['EONET 示例', '环太平洋火环', '冰火对比'],
+    metrics: {
+      scale: { score: 70, value: '火山群跨度数十公里', source: 'KVERT' },
+      relief: { score: 86, value: '海拔约 4,750 m', source: 'USGS / KVERT' },
+      isolation: { score: 95, value: '深居远东高纬半岛', source: 'Natural Earth' },
+      extremity: { score: 94, value: '严寒冰川 + 高能爆发喷发', source: 'NASA EONET' },
+      antiquity: { score: 40, value: '约 7000 年前迅速堆高', source: 'GVP' },
+      humanity: { score: 26, value: '极地航线火山灰预警节点', source: 'VAAC' },
+    },
+    radiusKm: 18,
+    timeRange: {
+      start: '2026-12-12',
+      end: 'present',
+      label: '快照事件 · 2026-12',
+    },
+    dataSource: 'NASA EONET (静态快照示例)',
+  },
+];
