@@ -111,6 +111,33 @@ body,
   opacity: 1;
 }
 
+/* ==================== Cloud-Parting Entry Veil ==================== */
+.cloud-veil {
+  pointer-events: none;
+  position: absolute;
+  inset: -12%;
+  z-index: 9;
+  opacity: 0;
+  transform: scale(0.92);
+  background:
+    radial-gradient(circle at 30% 35%, rgba(226, 238, 255, 0.58) 0%, rgba(148, 197, 255, 0.28) 32%, transparent 62%),
+    radial-gradient(circle at 72% 40%, rgba(241, 247, 255, 0.52) 0%, rgba(186, 218, 255, 0.24) 34%, transparent 64%),
+    radial-gradient(circle at 50% 62%, rgba(219, 234, 254, 0.48) 0%, rgba(15, 39, 74, 0.22) 45%, transparent 72%);
+  filter: blur(26px);
+  transition: opacity 0.42s ease, transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cloud-veil.is-dense {
+  opacity: 0.92;
+  transform: scale(1.02);
+}
+
+.cloud-veil.is-parting {
+  opacity: 0;
+  transform: scale(1.42);
+  transition: opacity 0.75s ease-out, transform 0.95s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
 .globe-vignette {
   pointer-events: none;
   position: absolute;
@@ -1363,44 +1390,155 @@ body,
   cursor: pointer;
 }
 
-/* ==================== Responsive ==================== */
+/* ==================== Responsive (Mobile First-Class Polish) ==================== */
 @media (max-width: 960px) {
   .hide-mobile {
     display: none;
   }
 
   .top-bar {
-    flex-wrap: wrap;
-    top: 10px;
+    flex-wrap: nowrap;
+    top: max(10px, env(safe-area-inset-top));
     left: 10px;
     right: 10px;
+    gap: 8px;
+  }
+
+  .brand-group {
+    padding: 6px 12px 6px 8px;
+    gap: 8px;
+  }
+
+  .brand-mark {
+    width: 26px;
+    height: 26px;
+  }
+
+  .brand-title {
+    font-size: 13px;
+  }
+
+  .action-btn {
+    padding: 6px 10px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .icon-btn {
+    width: 32px;
+    height: 32px;
+  }
+
+  /* Fix crushed vertical flight HUD on narrow screens */
+  .flight-hud {
+    top: max(62px, calc(env(safe-area-inset-top) + 52px));
+    left: 12px;
+    right: 12px;
+    transform: none;
+    width: auto;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .flight-pill {
+    max-width: 100%;
+    padding: 7px 14px;
+    gap: 8px;
+    white-space: nowrap;
+    font-size: 12px;
+  }
+
+  .flight-label {
+    white-space: nowrap;
+  }
+
+  .flight-coords {
+    white-space: nowrap;
+    font-size: 11px;
+  }
+
+  .skip-btn {
+    white-space: nowrap;
+    padding: 6px 16px;
+    font-size: 12px;
   }
 
   .card-panel {
     top: auto;
     left: 10px;
     right: 10px;
-    bottom: 84px;
+    bottom: max(76px, calc(env(safe-area-inset-bottom) + 68px));
     width: auto;
-    max-height: 52vh;
+    max-height: 46dvh;
+    border-radius: 18px;
   }
 
   .card-hero {
-    height: 120px;
+    height: 112px;
   }
 
-  .hero-prompt {
-    bottom: 92px;
+  .card-title {
+    font-size: 19px;
   }
 
-  .bottom-dock {
-    bottom: 14px;
-    padding: 6px;
+  .card-body {
+    padding: 10px 12px 12px;
+    gap: 8px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .card-desc {
+    -webkit-line-clamp: 2;
+  }
+
+  .radar-grid-layout {
+    grid-template-columns: 142px 1fr;
     gap: 6px;
   }
 
+  .radar-svg {
+    max-width: 142px;
+  }
+
+  .hero-prompt {
+    bottom: max(84px, calc(env(safe-area-inset-bottom) + 76px));
+    padding: 12px 16px;
+  }
+
+  .hero-prompt h1 {
+    font-size: 20px;
+  }
+
+  .hero-prompt p {
+    font-size: 12px;
+  }
+
+  .bottom-dock {
+    bottom: max(12px, env(safe-area-inset-bottom));
+    padding: 6px;
+    gap: 6px;
+    max-width: calc(100% - 20px);
+  }
+
   .bottom-dock button {
-    padding: 10px 15px;
+    padding: 9px 14px;
     font-size: 12.5px;
+  }
+
+  .maplibregl-ctrl-bottom-left {
+    bottom: max(76px, calc(env(safe-area-inset-bottom) + 68px)) !important;
+    left: 10px !important;
+  }
+
+  .codex-modal-backdrop {
+    padding: 12px;
+  }
+
+  .codex-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding: 12px;
   }
 }

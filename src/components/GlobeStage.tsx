@@ -281,6 +281,7 @@ export function GlobeStage({
   const handledSkipRef = useRef<number>(0);
   const tileErrorCountRef = useRef(0);
   const [mapReady, setMapReady] = useState(false);
+  const [cloudState, setCloudState] = useState<'clear' | 'dense' | 'parting'>('clear');
 
   flightDoneRef.current = onFlightComplete;
 
@@ -557,9 +558,10 @@ export function GlobeStage({
       ? distKm > 5000 ? 2.4 : distKm > 1500 ? 3.5 : Math.max(2, Math.min(startZoom, endZoom) - 1.5)
       : distKm > 6000 ? 1.85 : distKm > 2500 ? 2.6 : distKm > 800 ? 3.8 : Math.min(startZoom, endZoom) - 1.4;
 
+    const mobileBottomPad = Math.round(window.innerHeight * 0.52);
     const endPad = isDesktop
       ? { top: 64, bottom: 92, left: 24, right: 448 }
-      : { top: 64, bottom: 260, left: 20, right: 20 };
+      : { top: 56, bottom: mobileBottomPad, left: 16, right: 16 };
 
     const flightDuration = isQuick ? 1400 : rarityCfg.flightMs + 1300;
 
@@ -587,10 +589,12 @@ export function GlobeStage({
       ],
     });
 
-    const startTime = performance.now();
-    let prevTime = startTime;
+    let prevTime = performance.now();
+    let elapsedMs = 0;
     const maxTailSeg = Math.max(8, Math.round(totalSeg * 0.24));
     let landed = false;
+    let cloudsRaised = false;
+    setCloudState('clear');
 
     // Reveal destination imagery cohesively as one full frame once tiles are ready
     const revealBasemapTogether = () => {
@@ -623,22 +627,29 @@ export function GlobeStage({
         }
       }
 
-      // Immediately flip card/beacon, and crossfade the full satellite frame in as one cohesive beat
+      // Immediately flip card/beacon, and part the atmospheric clouds once tiles are ready
+      const partClouds = () => {
+        revealBasemapTogether();
+        setCloudState('parting');
+        window.setTimeout(() => setCloudState('clear'), 980);
+      };
+
       if (map.getLayer('basemap-layer') && !map.areTilesLoaded()) {
         map.setPaintProperty('basemap-layer', 'raster-opacity', 0);
+        setCloudState('dense');
         const onReady = () => {
           if (map.areTilesLoaded()) {
             map.off('idle', onReady);
-            revealBasemapTogether();
+            partClouds();
           }
         };
         map.on('idle', onReady);
         window.setTimeout(() => {
           map.off('idle', onReady);
-          revealBasemapTogether();
-        }, 650);
+          partClouds();
+        }, 550);
       } else {
-        revealBasemapTogether();
+        partClouds();
       }
 
       flightDoneRef.current();
@@ -652,11 +663,20 @@ export function GlobeStage({
     const tick = (now: number) => {
       if (landed) return;
       try {
-        const dt = Math.min(0.05, Math.max(0.008, (now - prevTime) / 1000));
+        // Clamp frame delta to max 60ms so mobile stalls/background pauses NEVER teleport 0% -> 100%
+        const frameMs = Math.min(60, Math.max(8, now - prevTime));
+        const dt = frameMs / 1000;
         prevTime = now;
+        elapsedMs += frameMs;
 
-        const raw = Math.min(1, (now - startTime) / flightDuration);
+        const raw = Math.min(1, elapsedMs / flightDuration);
         const t = cometEase(raw);
+
+        // Raise soft atmospheric cloud veil as we plunge through the final 20% of descent
+        if (!cloudsRaised && raw >= 0.78 && !isQuick) {
+          cloudsRaised = true;
+          setCloudState('dense');
+        }
 
         const fIdx = t * totalSeg;
         const idx0 = Math.floor(fIdx);
@@ -787,6 +807,7 @@ export function GlobeStage({
     const map = mapRef.current;
     if (!mapReady || !map || !activeCard) return;
     const isDesktop = window.innerWidth >= 960;
+    const mobileBottomPad = Math.round(window.innerHeight * 0.52);
 
     if (phase === 'roaming') {
       map.easeTo({
@@ -797,7 +818,7 @@ export function GlobeStage({
       map.easeTo({
         padding: isDesktop
           ? { top: 64, bottom: 92, left: 24, right: 448 }
-          : { top: 64, bottom: 260, left: 20, right: 20 },
+          : { top: 56, bottom: mobileBottomPad, left: 16, right: 16 },
         duration: 450,
       });
     }
@@ -834,6 +855,10 @@ export function GlobeStage({
     <div className={`globe-stage ${phase === 'flying' ? 'is-flying' : ''}`}>
       <div ref={containerRef} className="globe-canvas" />
       <canvas ref={fxCanvasRef} className="comet-fx-canvas" aria-hidden="true" />
+      <div
+        className={`cloud-veil ${cloudState === 'dense' ? 'is-dense' : cloudState === 'parting' ? 'is-parting' : ''}`}
+        aria-hidden="true"
+      />
       <div className="globe-horizon-haze" aria-hidden="true" />
       <div className="globe-flight-mist" aria-hidden="true" />
       <div className="globe-vignette" />
