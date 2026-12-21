@@ -237,6 +237,13 @@ export function App() {
           terraAudio.playClick();
           setCodexOpen(true);
         }}
+        onGoHome={() => {
+          terraAudio.playClick();
+          setSlideIndex(null);
+          setMultiResults([]);
+          setActiveResult(null);
+          setPhase('idle');
+        }}
       />
 
       {phase === 'idle' && (

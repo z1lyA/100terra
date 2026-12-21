@@ -9,6 +9,7 @@ interface TopBarProps {
   unlockedTotal: number;
   poolTotal: number;
   onOpenCodex: () => void;
+  onGoHome: () => void;
 }
 
 export function TopBar({
@@ -18,22 +19,29 @@ export function TopBar({
   unlockedTotal,
   poolTotal,
   onOpenCodex,
+  onGoHome,
 }: TopBarProps) {
   return (
     <header className="top-bar">
-      <div className="brand-group">
+      <button
+        type="button"
+        className="brand-group brand-btn"
+        onClick={onGoHome}
+        title="返回首页地球"
+      >
         <div className="brand-mark">
-          <Globe size={18} />
+          <Globe size={17} />
         </div>
-        <div>
+        <div className="brand-text">
           <div className="brand-title">100Terra</div>
           <div className="brand-sub">地境抽卡</div>
         </div>
-      </div>
+      </button>
 
       <div className="top-actions">
-        <div className="stat-chip hide-mobile" title="累计地球大圆航程">
-          里程 <strong className="num">{formatDistance(save.totalDistanceKm)}</strong>
+        <div className="stat-chip mileage-chip" title="累计地球大圆航程">
+          <span className="mileage-label">里程 </span>
+          <strong className="num">{formatDistance(save.totalDistanceKm)}</strong>
         </div>
 
         <button
@@ -44,7 +52,8 @@ export function TopBar({
         >
           <BookOpen size={15} />
           <span className="num">
-            图鉴 {unlockedTotal}/{poolTotal}
+            <span className="codex-label">图鉴 </span>
+            {unlockedTotal}/{poolTotal}
           </span>
         </button>
 

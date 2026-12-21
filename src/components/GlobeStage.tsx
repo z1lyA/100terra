@@ -143,18 +143,9 @@ function buildStyle(basemapId: BasemapId): maplibregl.StyleSpecification {
         minzoom: 0,
         maxzoom: 22,
         paint: {
-          // Seamless handoff: show tear-free local Blue Marble in orbit (< z5.2),
-          // and let arrival tiles crossfade in TOGETHER instead of popping in tile-by-tile
-          'raster-opacity': [
-            'interpolate',
-            ['linear'],
-            ['zoom'],
-            5.2,
-            0,
-            7.4,
-            1,
-          ],
-          'raster-opacity-transition': { duration: 360, delay: 0 },
+          // Always controlled explicitly so tiles NEVER peek out before clouds part during flight
+          'raster-opacity': 0,
+          'raster-opacity-transition': { duration: 420, delay: 0 },
           'raster-fade-duration': 0,
           'raster-saturation': cfg.isImagery ? 0.08 : -0.1,
           'raster-contrast': cfg.isImagery ? 0.06 : 0.04,
@@ -462,6 +453,26 @@ export function GlobeStage({
     const map = mapRef.current;
     if (!mapReady || !map || phase !== 'idle') return;
 
+    // Return smoothly to full globe view when user clicks the brand logo to go home
+    stopFlightLoop(map, false);
+    clearTargetOverlay(map);
+    setCloudState('clear');
+    lastCoordsRef.current = null;
+    if (map.getLayer('basemap-layer')) {
+      map.setPaintProperty('basemap-layer', 'raster-opacity', 0);
+    }
+    const isDesktop = window.innerWidth >= 960;
+    map.easeTo({
+      center: [28, 12],
+      zoom: isDesktop ? 2.05 : 1.3,
+      pitch: 0,
+      bearing: 0,
+      padding: isDesktop
+        ? { top: 24, bottom: 132, left: 0, right: 0 }
+        : { top: 48, bottom: 150, left: 0, right: 0 },
+      duration: 850,
+    });
+
     let rafId = 0;
     let paused = false;
     const stopSpin = () => {
@@ -470,16 +481,19 @@ export function GlobeStage({
     map.on('pointerdown', stopSpin);
     map.on('wheel', stopSpin);
 
-    const spin = () => {
-      if (!paused) {
-        const c = map.getCenter();
-        map.jumpTo({ center: [c.lng + 0.045, c.lat] });
-        rafId = requestAnimationFrame(spin);
-      }
-    };
-    rafId = requestAnimationFrame(spin);
+    const spinTimer = window.setTimeout(() => {
+      const spin = () => {
+        if (!paused) {
+          const c = map.getCenter();
+          map.jumpTo({ center: [c.lng + 0.045, c.lat] });
+          rafId = requestAnimationFrame(spin);
+        }
+      };
+      rafId = requestAnimationFrame(spin);
+    }, 900);
 
     return () => {
+      window.clearTimeout(spinTimer);
       cancelAnimationFrame(rafId);
       map.off('pointerdown', stopSpin);
       map.off('wheel', stopSpin);
@@ -528,6 +542,12 @@ export function GlobeStage({
     stopFlightLoop(map, false);
     clearTargetOverlay(map);
     fxEngineRef.current.reset();
+
+    // Keep Esri tiles strictly hidden during the entire flight so only the seamless Blue Marble shows
+    // until the clouds part once at touchdown (no premature pop-in or double flash!)
+    if (map.getLayer('basemap-layer')) {
+      map.setPaintProperty('basemap-layer', 'raster-opacity', 0);
+    }
 
     const rarityCfg = RARITY_CONFIG[activeCard.rarity];
     const isDesktop = window.innerWidth >= 960;
@@ -596,18 +616,10 @@ export function GlobeStage({
     let cloudsRaised = false;
     setCloudState('clear');
 
-    // Reveal destination imagery cohesively as one full frame once tiles are ready
+    // Reveal destination imagery cohesively ONCE as clouds part
     const revealBasemapTogether = () => {
       if (!map.getLayer('basemap-layer')) return;
-      map.setPaintProperty('basemap-layer', 'raster-opacity', [
-        'interpolate',
-        ['linear'],
-        ['zoom'],
-        5.2,
-        0,
-        7.4,
-        1,
-      ]);
+      map.setPaintProperty('basemap-layer', 'raster-opacity', 1);
     };
 
     const finishArrival = () => {
@@ -627,7 +639,7 @@ export function GlobeStage({
         }
       }
 
-      // Immediately flip card/beacon, and part the atmospheric clouds once tiles are ready
+      // Immediately flip card/beacon, wait briefly for tiles if needed, then unveil ONCE as clouds part
       const partClouds = () => {
         revealBasemapTogether();
         setCloudState('parting');
@@ -635,7 +647,6 @@ export function GlobeStage({
       };
 
       if (map.getLayer('basemap-layer') && !map.areTilesLoaded()) {
-        map.setPaintProperty('basemap-layer', 'raster-opacity', 0);
         setCloudState('dense');
         const onReady = () => {
           if (map.areTilesLoaded()) {
@@ -835,6 +846,10 @@ export function GlobeStage({
     stopFlightLoop(map, true);
     fxEngineRef.current.reset();
     clearFxCanvas();
+    setCloudState('clear');
+    if (map.getLayer('basemap-layer')) {
+      map.setPaintProperty('basemap-layer', 'raster-opacity', 1);
+    }
     lastCoordsRef.current = activeCard.coords;
     map.stop();
     map.jumpTo({
