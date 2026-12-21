@@ -77,4 +77,4 @@ export const BASEMAPS: BasemapConfig[] = [
   },
 ];
 
-export const DEFAULT_BASEMAP_ID: BasemapId = 'eox';
+export const DEFAULT_BASEMAP_ID: BasemapId = 'esri';
