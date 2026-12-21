@@ -1290,10 +1290,14 @@ body,
 
 .codex-grid {
   flex: 1;
+  min-height: 0;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   padding: 16px 22px;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  grid-auto-rows: max-content;
+  align-content: start;
   gap: 12px;
   scrollbar-width: thin;
   scrollbar-color: rgba(148, 163, 184, 0.35) transparent;
@@ -1302,6 +1306,7 @@ body,
 .codex-card {
   display: flex;
   flex-direction: column;
+  min-height: 168px;
   padding: 0;
   border-radius: 14px;
   overflow: hidden;
@@ -1327,6 +1332,7 @@ body,
 .codex-card-media {
   position: relative;
   height: 112px;
+  flex-shrink: 0;
   background: #0a1c36;
   overflow: hidden;
 }
