@@ -18,6 +18,18 @@ export interface BasemapConfig {
  */
 export const BASEMAPS: BasemapConfig[] = [
   {
+    id: 'eox',
+    label: 'EOX Sentinel-2 无云影像',
+    shortLabel: 'Sentinel-2',
+    description: '年度统一合成全球无云影像（免 Key，几乎零拼缝）',
+    tiles: [
+      'https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2020_3857/default/g/{z}/{y}/{x}.jpg',
+    ],
+    maxzoom: 14,
+    attribution: 'Sentinel-2 cloudless - https://s2maps.eu by EOX IT Services GmbH',
+    isImagery: true,
+  },
+  {
     id: 'esri',
     label: 'Esri 卫星影像',
     shortLabel: '卫星影像',
@@ -65,4 +77,4 @@ export const BASEMAPS: BasemapConfig[] = [
   },
 ];
 
-export const DEFAULT_BASEMAP_ID: BasemapId = 'esri';
+export const DEFAULT_BASEMAP_ID: BasemapId = 'eox';

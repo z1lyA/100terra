@@ -2,7 +2,7 @@ export type Rarity = 'N' | 'R' | 'SR' | 'SSR' | 'UR';
 
 export type PackId = 'wonders' | 'live';
 
-export type BasemapId = 'esri' | 'esri-topo' | 'carto-dark' | 'osm';
+export type BasemapId = 'eox' | 'esri' | 'esri-topo' | 'carto-dark' | 'osm';
 
 export type MetricKey =
   | 'scale'
