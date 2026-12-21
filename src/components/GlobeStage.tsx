@@ -35,6 +35,21 @@ const ARC_COMET_LINE_LAYER = 'terra-arc-comet-line';
 const ARC_QUICK_DOT_SOURCE = 'terra-arc-quick-dot';
 const ARC_QUICK_DOT_LAYER = 'terra-arc-quick-dot-circle';
 
+const CLOUD_PUFFS = [
+  { x: 18, y: 22, w: 58, h: 36, r: -14, delay: 0, dx: -18, dy: -16 },
+  { x: 76, y: 18, w: 54, h: 34, r: 18, delay: 40, dx: 20, dy: -14 },
+  { x: 46, y: 14, w: 62, h: 30, r: -6, delay: 20, dx: 4, dy: -22 },
+  { x: 10, y: 54, w: 52, h: 40, r: 22, delay: 60, dx: -26, dy: 6 },
+  { x: 86, y: 52, w: 56, h: 38, r: -20, delay: 30, dx: 26, dy: 8 },
+  { x: 34, y: 44, w: 66, h: 42, r: 9, delay: 10, dx: -10, dy: -4 },
+  { x: 64, y: 48, w: 64, h: 40, r: -11, delay: 50, dx: 12, dy: 4 },
+  { x: 22, y: 78, w: 60, h: 34, r: -16, delay: 70, dx: -18, dy: 20 },
+  { x: 74, y: 80, w: 58, h: 36, r: 14, delay: 80, dx: 18, dy: 22 },
+  { x: 50, y: 72, w: 70, h: 38, r: 4, delay: 25, dx: 0, dy: 20 },
+  { x: 42, y: 34, w: 46, h: 28, r: -24, delay: 90, dx: -6, dy: -10 },
+  { x: 58, y: 60, w: 48, h: 30, r: 28, delay: 110, dx: 10, dy: 12 },
+];
+
 const GRATICULE_DATA = createGraticuleGeoJson(15);
 
 function gentlePitch(rawPitch: number): number {
@@ -643,7 +658,7 @@ export function GlobeStage({
       const partClouds = () => {
         revealBasemapTogether();
         setCloudState('parting');
-        window.setTimeout(() => setCloudState('clear'), 1150);
+        window.setTimeout(() => setCloudState('clear'), 1320);
       };
 
       if (map.getLayer('basemap-layer') && !map.areTilesLoaded()) {
@@ -871,19 +886,27 @@ export function GlobeStage({
       <div ref={containerRef} className="globe-canvas" />
       <canvas ref={fxCanvasRef} className="comet-fx-canvas" aria-hidden="true" />
       <div
-        className={`cloud-curtain ${cloudState === 'dense' ? 'is-dense' : cloudState === 'parting' ? 'is-parting' : ''}`}
+        className={`cloud-field ${cloudState === 'dense' ? 'is-dense' : cloudState === 'parting' ? 'is-parting' : ''}`}
         aria-hidden="true"
       >
-        <svg className="cloud-noise-defs" width="0" height="0" aria-hidden="true">
-          <defs>
-            <filter id="terra-cloud-texture">
-              <feTurbulence type="fractalNoise" baseFrequency="0.012 0.022" numOctaves="4" seed="7" result="noise" />
-              <feDisplacementMap in="SourceGraphic" in2="noise" scale="52" />
-            </filter>
-          </defs>
-        </svg>
-        <div className="cloud-bank cloud-bank-left" />
-        <div className="cloud-bank cloud-bank-right" />
+        {CLOUD_PUFFS.map((p, idx) => (
+          <span
+            key={idx}
+            className="cloud-puff"
+            style={
+              {
+                left: `${p.x}%`,
+                top: `${p.y}%`,
+                width: `${p.w}vmax`,
+                height: `${p.h}vmax`,
+                '--puff-rot': `${p.r}deg`,
+                '--puff-delay': `${p.delay}ms`,
+                '--puff-dx': `${p.dx}vw`,
+                '--puff-dy': `${p.dy}vh`,
+              } as React.CSSProperties
+            }
+          />
+        ))}
       </div>
       <div className="globe-horizon-haze" aria-hidden="true" />
       <div className="globe-flight-mist" aria-hidden="true" />

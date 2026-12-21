@@ -111,8 +111,8 @@ body,
   opacity: 1;
 }
 
-/* ==================== Left / Right Parting Cloud Curtain ==================== */
-.cloud-curtain {
+/* ==================== Organic 3D-Parallax Cumulus Fly-Through ==================== */
+.cloud-field {
   pointer-events: none;
   position: absolute;
   inset: 0;
@@ -120,65 +120,37 @@ body,
   overflow: hidden;
 }
 
-.cloud-noise-defs {
+.cloud-puff {
   position: absolute;
-  width: 0;
-  height: 0;
-}
-
-.cloud-bank {
-  position: absolute;
-  top: -10%;
-  bottom: -10%;
-  width: 72%;
+  border-radius: 50%;
   opacity: 0;
-  filter: url(#terra-cloud-texture) blur(12px);
+  transform: translate(-50%, -50%) rotate(var(--puff-rot)) scale(0.45);
+  background:
+    radial-gradient(ellipse 52% 48% at 44% 46%, rgba(250, 253, 255, 0.72) 0%, rgba(218, 234, 252, 0.42) 44%, transparent 74%),
+    radial-gradient(ellipse 46% 42% at 62% 58%, rgba(235, 245, 255, 0.54) 0%, rgba(186, 214, 248, 0.24) 48%, transparent 78%),
+    radial-gradient(ellipse 40% 36% at 30% 60%, rgba(226, 239, 255, 0.46) 0%, transparent 72%);
+  filter: blur(22px);
   will-change: transform, opacity;
-  transition: transform 0.72s cubic-bezier(0.25, 0.85, 0.3, 1), opacity 0.5s ease;
+  transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1) var(--puff-delay),
+    opacity 0.52s ease var(--puff-delay);
 }
 
-.cloud-bank-left {
-  left: -14%;
-  transform: translateX(-82%);
-  background:
-    radial-gradient(ellipse 68% 42% at 72% 28%, rgba(248, 251, 255, 0.92) 0%, rgba(214, 232, 252, 0.7) 48%, transparent 78%),
-    radial-gradient(ellipse 76% 48% at 60% 56%, rgba(235, 244, 255, 0.88) 0%, rgba(190, 218, 248, 0.56) 52%, transparent 80%),
-    radial-gradient(ellipse 64% 38% at 76% 78%, rgba(241, 247, 255, 0.84) 0%, rgba(199, 224, 250, 0.5) 50%, transparent 78%),
-    linear-gradient(90deg, rgba(220, 236, 255, 0.86) 0%, rgba(220, 236, 255, 0.68) 46%, transparent 96%);
+/* Descending into the cloud deck: irregular puffs swell gently toward camera */
+.cloud-field.is-dense .cloud-puff {
+  opacity: 0.76;
+  transform: translate(-50%, -50%) rotate(var(--puff-rot)) scale(1.18);
 }
 
-.cloud-bank-right {
-  right: -14%;
-  transform: translateX(82%);
-  background:
-    radial-gradient(ellipse 68% 44% at 28% 24%, rgba(248, 251, 255, 0.92) 0%, rgba(214, 232, 252, 0.7) 48%, transparent 78%),
-    radial-gradient(ellipse 78% 50% at 38% 52%, rgba(235, 244, 255, 0.88) 0%, rgba(190, 218, 248, 0.56) 52%, transparent 80%),
-    radial-gradient(ellipse 62% 40% at 24% 80%, rgba(241, 247, 255, 0.84) 0%, rgba(199, 224, 250, 0.5) 50%, transparent 78%),
-    linear-gradient(270deg, rgba(220, 236, 255, 0.86) 0%, rgba(220, 236, 255, 0.68) 46%, transparent 96%);
-}
-
-/* Sweep in from both sides smoothly before touchdown */
-.cloud-curtain.is-dense .cloud-bank-left {
-  opacity: 0.96;
-  transform: translateX(0%);
-}
-
-.cloud-curtain.is-dense .cloud-bank-right {
-  opacity: 0.96;
-  transform: translateX(0%);
-}
-
-/* Part gracefully outward to left & right, revealing the unified satellite frame */
-.cloud-curtain.is-parting .cloud-bank-left {
+/* Punching through: puffs drift radially past viewport corners and dissolve */
+.cloud-field.is-parting .cloud-puff {
   opacity: 0;
-  transform: translateX(-86%);
-  transition: transform 1.05s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.88s ease-out 0.12s;
-}
-
-.cloud-curtain.is-parting .cloud-bank-right {
-  opacity: 0;
-  transform: translateX(86%);
-  transition: transform 1.05s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.88s ease-out 0.12s;
+  transform:
+    translate(calc(-50% + var(--puff-dx)), calc(-50% + var(--puff-dy)))
+    rotate(calc(var(--puff-rot) * 1.4))
+    scale(2.15);
+  transition:
+    transform 1.15s cubic-bezier(0.16, 1, 0.3, 1) var(--puff-delay),
+    opacity 0.92s ease-out calc(var(--puff-delay) + 60ms);
 }
 
 .globe-vignette {
