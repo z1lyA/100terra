@@ -111,31 +111,74 @@ body,
   opacity: 1;
 }
 
-/* ==================== Cloud-Parting Entry Veil ==================== */
-.cloud-veil {
+/* ==================== Left / Right Parting Cloud Curtain ==================== */
+.cloud-curtain {
   pointer-events: none;
   position: absolute;
-  inset: -12%;
+  inset: 0;
   z-index: 9;
+  overflow: hidden;
+}
+
+.cloud-noise-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.cloud-bank {
+  position: absolute;
+  top: -10%;
+  bottom: -10%;
+  width: 72%;
   opacity: 0;
-  transform: scale(0.92);
+  filter: url(#terra-cloud-texture) blur(12px);
+  will-change: transform, opacity;
+  transition: transform 0.72s cubic-bezier(0.25, 0.85, 0.3, 1), opacity 0.5s ease;
+}
+
+.cloud-bank-left {
+  left: -14%;
+  transform: translateX(-82%);
   background:
-    radial-gradient(circle at 30% 35%, rgba(226, 238, 255, 0.58) 0%, rgba(148, 197, 255, 0.28) 32%, transparent 62%),
-    radial-gradient(circle at 72% 40%, rgba(241, 247, 255, 0.52) 0%, rgba(186, 218, 255, 0.24) 34%, transparent 64%),
-    radial-gradient(circle at 50% 62%, rgba(219, 234, 254, 0.48) 0%, rgba(15, 39, 74, 0.22) 45%, transparent 72%);
-  filter: blur(26px);
-  transition: opacity 0.42s ease, transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+    radial-gradient(ellipse 68% 42% at 72% 28%, rgba(248, 251, 255, 0.92) 0%, rgba(214, 232, 252, 0.7) 48%, transparent 78%),
+    radial-gradient(ellipse 76% 48% at 60% 56%, rgba(235, 244, 255, 0.88) 0%, rgba(190, 218, 248, 0.56) 52%, transparent 80%),
+    radial-gradient(ellipse 64% 38% at 76% 78%, rgba(241, 247, 255, 0.84) 0%, rgba(199, 224, 250, 0.5) 50%, transparent 78%),
+    linear-gradient(90deg, rgba(220, 236, 255, 0.86) 0%, rgba(220, 236, 255, 0.68) 46%, transparent 96%);
 }
 
-.cloud-veil.is-dense {
-  opacity: 0.92;
-  transform: scale(1.02);
+.cloud-bank-right {
+  right: -14%;
+  transform: translateX(82%);
+  background:
+    radial-gradient(ellipse 68% 44% at 28% 24%, rgba(248, 251, 255, 0.92) 0%, rgba(214, 232, 252, 0.7) 48%, transparent 78%),
+    radial-gradient(ellipse 78% 50% at 38% 52%, rgba(235, 244, 255, 0.88) 0%, rgba(190, 218, 248, 0.56) 52%, transparent 80%),
+    radial-gradient(ellipse 62% 40% at 24% 80%, rgba(241, 247, 255, 0.84) 0%, rgba(199, 224, 250, 0.5) 50%, transparent 78%),
+    linear-gradient(270deg, rgba(220, 236, 255, 0.86) 0%, rgba(220, 236, 255, 0.68) 46%, transparent 96%);
 }
 
-.cloud-veil.is-parting {
+/* Sweep in from both sides smoothly before touchdown */
+.cloud-curtain.is-dense .cloud-bank-left {
+  opacity: 0.96;
+  transform: translateX(0%);
+}
+
+.cloud-curtain.is-dense .cloud-bank-right {
+  opacity: 0.96;
+  transform: translateX(0%);
+}
+
+/* Part gracefully outward to left & right, revealing the unified satellite frame */
+.cloud-curtain.is-parting .cloud-bank-left {
   opacity: 0;
-  transform: scale(1.42);
-  transition: opacity 0.75s ease-out, transform 0.95s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateX(-86%);
+  transition: transform 1.05s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.88s ease-out 0.12s;
+}
+
+.cloud-curtain.is-parting .cloud-bank-right {
+  opacity: 0;
+  transform: translateX(86%);
+  transition: transform 1.05s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.88s ease-out 0.12s;
 }
 
 .globe-vignette {

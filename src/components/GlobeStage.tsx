@@ -643,7 +643,7 @@ export function GlobeStage({
       const partClouds = () => {
         revealBasemapTogether();
         setCloudState('parting');
-        window.setTimeout(() => setCloudState('clear'), 980);
+        window.setTimeout(() => setCloudState('clear'), 1150);
       };
 
       if (map.getLayer('basemap-layer') && !map.areTilesLoaded()) {
@@ -683,8 +683,8 @@ export function GlobeStage({
         const raw = Math.min(1, elapsedMs / flightDuration);
         const t = cometEase(raw);
 
-        // Raise soft atmospheric cloud veil as we plunge through the final 20% of descent
-        if (!cloudsRaised && raw >= 0.78 && !isQuick) {
+        // Smoothly sweep in left/right cloud banks as we plunge into close-up
+        if (!cloudsRaised && raw >= 0.72 && !isQuick) {
           cloudsRaised = true;
           setCloudState('dense');
         }
@@ -871,9 +871,20 @@ export function GlobeStage({
       <div ref={containerRef} className="globe-canvas" />
       <canvas ref={fxCanvasRef} className="comet-fx-canvas" aria-hidden="true" />
       <div
-        className={`cloud-veil ${cloudState === 'dense' ? 'is-dense' : cloudState === 'parting' ? 'is-parting' : ''}`}
+        className={`cloud-curtain ${cloudState === 'dense' ? 'is-dense' : cloudState === 'parting' ? 'is-parting' : ''}`}
         aria-hidden="true"
-      />
+      >
+        <svg className="cloud-noise-defs" width="0" height="0" aria-hidden="true">
+          <defs>
+            <filter id="terra-cloud-texture">
+              <feTurbulence type="fractalNoise" baseFrequency="0.012 0.022" numOctaves="4" seed="7" result="noise" />
+              <feDisplacementMap in="SourceGraphic" in2="noise" scale="52" />
+            </filter>
+          </defs>
+        </svg>
+        <div className="cloud-bank cloud-bank-left" />
+        <div className="cloud-bank cloud-bank-right" />
+      </div>
       <div className="globe-horizon-haze" aria-hidden="true" />
       <div className="globe-flight-mist" aria-hidden="true" />
       <div className="globe-vignette" />
