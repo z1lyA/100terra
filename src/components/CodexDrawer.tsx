@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { X, Lock, MapPin, RotateCcw, Compass } from 'lucide-react';
 import { RARITY_CONFIG, RARITY_ORDER } from '../config/rarity';
 import { formatDistance } from '../lib/geo';
@@ -100,6 +100,30 @@ export function CodexDrawer({
   onResetSave,
 }: CodexDrawerProps) {
   const [filter, setFilter] = useState<'ALL' | Rarity>('ALL');
+  const [confirmingReset, setConfirmingReset] = useState(false);
+  const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+  const prevFocusRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    if (!open) {
+      setConfirmingReset(false);
+      return;
+    }
+    prevFocusRef.current = document.activeElement as HTMLElement | null;
+    closeBtnRef.current?.focus();
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      prevFocusRef.current?.focus?.();
+    };
+  }, [open, onClose]);
 
   const unlockedCount = useMemo(
     () => cards.filter((c) => Boolean(save.unlocked[c.id])).length,
@@ -114,7 +138,13 @@ export function CodexDrawer({
   if (!open) return null;
 
   return (
-    <div className="codex-modal-backdrop" onClick={onClose} role="dialog" aria-label="100Terra 探索图鉴">
+    <div
+      className="codex-modal-backdrop"
+      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-label="100Terra 探索图鉴"
+    >
       <div className="codex-modal" onClick={(e) => e.stopPropagation()}>
         <div className="codex-header">
           <div>
@@ -124,7 +154,13 @@ export function CodexDrawer({
               <strong>{formatDistance(save.totalDistanceKm)}</strong>
             </p>
           </div>
-          <button type="button" className="icon-btn" onClick={onClose} aria-label="关闭图鉴">
+          <button
+            ref={closeBtnRef}
+            type="button"
+            className="icon-btn"
+            onClick={onClose}
+            aria-label="关闭图鉴"
+          >
             <X size={18} />
           </button>
         </div>
@@ -172,18 +208,38 @@ export function CodexDrawer({
         </div>
 
         <div className="codex-footer">
-          <span>点击已解锁卡片即可驱动 3D 地球飞往对应坐标</span>
-          <button
-            type="button"
-            className="reset-btn"
-            onClick={() => {
-              if (window.confirm('确定清空本地抽卡记录与图鉴进度吗？')) {
-                onResetSave();
-              }
-            }}
-          >
-            <RotateCcw size={13} /> 重置存档
-          </button>
+          <span className="codex-footer-hint">点击已解锁卡片即可飞往对应坐标</span>
+          <div className="reset-actions">
+            {confirmingReset ? (
+              <>
+                <button
+                  type="button"
+                  className="reset-btn confirm"
+                  onClick={() => {
+                    onResetSave();
+                    setConfirmingReset(false);
+                  }}
+                >
+                  确认清空
+                </button>
+                <button
+                  type="button"
+                  className="reset-btn cancel"
+                  onClick={() => setConfirmingReset(false)}
+                >
+                  取消
+                </button>
+              </>
+            ) : (
+              <button
+                type="button"
+                className="reset-btn"
+                onClick={() => setConfirmingReset(true)}
+              >
+                <RotateCcw size={13} /> 重置存档
+              </button>
+            )}
+          </div>
         </div>
       </div>
     </div>

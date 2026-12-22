@@ -1,12 +1,9 @@
 import { useEffect, useState } from 'react';
 import {
   Check,
-  ChevronLeft,
-  ChevronRight,
   Clock,
   Compass,
   EyeOff,
-  LayoutGrid,
   MapPin,
   Share2,
   Sparkles,
@@ -108,23 +105,14 @@ export function CardPanel({
           className="icon-btn small"
           onClick={onEnterRoaming}
           title="收起卡片，自由漫游底图"
+          aria-label="收起卡片，自由漫游底图"
         >
           <EyeOff size={14} />
         </button>
       </div>
 
       {slideControls && (
-        <div className="slide-bar">
-          <button
-            type="button"
-            className="slide-nav-btn"
-            disabled={slideControls.index <= 0}
-            onClick={slideControls.onPrev}
-            title="上一张"
-          >
-            <ChevronLeft size={14} /> 上一张
-          </button>
-
+        <div className="slide-bar" aria-label={`五连抽进度 ${slideControls.index + 1}/${slideControls.total}`}>
           <div className="slide-progress">
             {Array.from({ length: slideControls.total }).map((_, idx) => (
               <span
@@ -136,26 +124,6 @@ export function CardPanel({
               {slideControls.index + 1}/{slideControls.total}
             </span>
           </div>
-
-          {slideControls.index < slideControls.total - 1 ? (
-            <button
-              type="button"
-              className="slide-nav-btn next"
-              onClick={slideControls.onNext}
-              title="下一张"
-            >
-              下一张 <ChevronRight size={14} />
-            </button>
-          ) : (
-            <button
-              type="button"
-              className="slide-nav-btn summary"
-              onClick={slideControls.onShowSummary}
-              title="查看五连总览"
-            >
-              <LayoutGrid size={13} /> 总览
-            </button>
-          )}
         </div>
       )}
 

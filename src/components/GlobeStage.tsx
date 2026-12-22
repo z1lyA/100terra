@@ -419,6 +419,15 @@ export function GlobeStage({
     });
     map.setPadding({ top: 24, bottom: 132, left: 0, right: 0 });
 
+    const collapseAttribution = () => {
+      const attribEl = containerRef.current?.querySelector('.maplibregl-ctrl-attrib');
+      if (!attribEl) return;
+      attribEl.classList.remove('maplibregl-compact-show');
+      attribEl.removeAttribute('open');
+    };
+    collapseAttribution();
+    map.once('load', collapseAttribution);
+
     map.addControl(
       new maplibregl.NavigationControl({ visualizePitch: true, showCompass: true }),
       'bottom-left'

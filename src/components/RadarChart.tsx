@@ -20,9 +20,9 @@ const KEYS: MetricKey[] = [
 export function RadarChart({ metrics, accentColor, compact = false }: RadarChartProps) {
   const [hovered, setHovered] = useState<MetricKey | null>(null);
 
-  const cx = 112;
-  const cy = 104;
-  const radius = 64;
+  const cx = 106;
+  const cy = 96;
+  const radius = 58;
 
   const angleFor = (idx: number) => (-90 + idx * 60) * (Math.PI / 180);
 
@@ -48,7 +48,7 @@ export function RadarChart({ metrics, accentColor, compact = false }: RadarChart
     <div className={`radar-wrap ${compact ? 'is-compact' : ''}`}>
       <div className="radar-grid-layout">
         <svg
-          viewBox="0 0 224 208"
+          viewBox="0 0 212 192"
           className="radar-svg"
           role="img"
           aria-label="六维地理属性雷达图"
@@ -94,7 +94,7 @@ export function RadarChart({ metrics, accentColor, compact = false }: RadarChart
 
           {KEYS.map((k, i) => {
             const [px, py] = dataPoints[i];
-            const [lx, ly] = pointAt(i, 1.28);
+            const [lx, ly] = pointAt(i, 1.32);
             const isActive = k === activeKey;
             return (
               <g
@@ -106,19 +106,19 @@ export function RadarChart({ metrics, accentColor, compact = false }: RadarChart
                 <circle
                   cx={px}
                   cy={py}
-                  r={isActive ? 4.6 : 3.2}
+                  r={isActive ? 4.8 : 3.4}
                   fill={accentColor}
                   stroke="#0f172a"
                   strokeWidth={1.4}
                 />
-                <circle cx={lx} cy={ly} r={16} fill="transparent" />
+                <circle cx={lx} cy={ly} r={18} fill="transparent" />
                 <text
                   x={lx}
-                  y={ly + 4}
+                  y={ly + 5}
                   textAnchor="middle"
-                  fontSize={11}
+                  fontSize={15}
                   fontWeight={isActive ? 700 : 500}
-                  fill={isActive ? '#f8fafc' : 'rgba(226,232,240,0.72)'}
+                  fill={isActive ? '#f8fafc' : 'rgba(226,232,240,0.82)'}
                 >
                   {METRIC_META[k].shortLabel}
                 </text>

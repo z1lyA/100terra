@@ -130,19 +130,20 @@ body,
     radial-gradient(ellipse 46% 42% at 62% 58%, rgba(235, 245, 255, 0.54) 0%, rgba(186, 214, 248, 0.24) 48%, transparent 78%),
     radial-gradient(ellipse 40% 36% at 30% 60%, rgba(226, 239, 255, 0.46) 0%, transparent 72%);
   filter: blur(22px);
-  will-change: transform, opacity;
   transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1) var(--puff-delay),
     opacity 0.52s ease var(--puff-delay);
 }
 
 /* Descending into the cloud deck: irregular puffs swell gently toward camera */
 .cloud-field.is-dense .cloud-puff {
+  will-change: transform, opacity;
   opacity: 0.76;
   transform: translate(-50%, -50%) rotate(var(--puff-rot)) scale(1.18);
 }
 
 /* Punching through: puffs drift radially past viewport corners and dissolve */
 .cloud-field.is-parting .cloud-puff {
+  will-change: transform, opacity;
   opacity: 0;
   transform:
     translate(calc(-50% + var(--puff-dx)), calc(-50% + var(--puff-dy)))
@@ -285,9 +286,9 @@ body,
   border-radius: 50%;
   display: grid;
   place-items: center;
-  background: linear-gradient(135deg, #0ea5e9, #6366f1);
+  background: linear-gradient(135deg, #38bdf8, #0284c7);
   color: #fff;
-  box-shadow: 0 0 16px rgba(14, 165, 233, 0.45);
+  box-shadow: 0 0 16px rgba(14, 165, 233, 0.42);
 }
 
 .brand-title {
@@ -578,7 +579,7 @@ body,
 
 .flight-coords {
   color: var(--text-muted);
-  font-size: 11px;
+  font-size: var(--text-meta);
 }
 
 .skip-btn,
@@ -672,8 +673,7 @@ body,
   z-index: 2;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+  justify-content: center;
   padding: 6px 12px;
   background: rgba(15, 23, 42, 0.72);
   border-bottom: 1px solid rgba(148, 163, 184, 0.14);
@@ -840,7 +840,13 @@ body,
 .card-hero-gradient {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(5, 10, 22, 0.96) 0%, rgba(5, 10, 22, 0.2) 55%, transparent 100%);
+  background: linear-gradient(
+    to top,
+    rgba(5, 10, 22, 0.96) 0%,
+    rgba(5, 10, 22, 0.62) 48%,
+    rgba(5, 10, 22, 0.24) 78%,
+    rgba(5, 10, 22, 0.08) 100%
+  );
 }
 
 .card-title-overlay {
@@ -848,6 +854,7 @@ body,
   left: 14px;
   right: 14px;
   bottom: 9px;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.72);
 }
 
 .card-region {
@@ -855,7 +862,8 @@ body,
   align-items: center;
   gap: 4px;
   font-size: var(--text-meta);
-  color: #cbd5e1;
+  font-weight: 500;
+  color: #e2e8f0;
 }
 
 .card-title {
@@ -867,7 +875,7 @@ body,
 
 .card-en {
   font-size: var(--text-meta);
-  color: var(--text-dim);
+  color: rgba(226, 232, 240, 0.85);
   letter-spacing: 0.04em;
 }
 
@@ -895,8 +903,8 @@ body,
 
 .card-desc {
   margin: 0;
-  font-size: 11.5px;
-  line-height: 1.48;
+  font-size: var(--text-meta);
+  line-height: 1.5;
   color: var(--text-muted);
   display: -webkit-box;
   -webkit-line-clamp: 3;
@@ -1058,7 +1066,7 @@ body,
   border: 1px solid var(--rarity-border);
   background: var(--rarity-tint);
   color: #f8fafc;
-  font-size: 11px;
+  font-size: var(--text-meta);
   font-weight: 600;
   cursor: pointer;
   flex-shrink: 0;
@@ -1106,9 +1114,9 @@ body,
 }
 
 .dock-primary {
-  background: linear-gradient(135deg, #0ea5e9, #6366f1);
-  color: #fff;
-  box-shadow: 0 6px 24px rgba(14, 165, 233, 0.45);
+  background: linear-gradient(135deg, #38bdf8, #0284c7);
+  color: #082f49;
+  box-shadow: 0 6px 24px rgba(14, 165, 233, 0.38);
 }
 
 .dock-multi {
@@ -1215,7 +1223,7 @@ body,
   display: flex;
   align-items: center;
   gap: 4px;
-  font-size: 11px;
+  font-size: var(--text-meta);
   color: var(--text-muted);
 }
 
@@ -1410,8 +1418,23 @@ body,
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 11px;
+  gap: 12px;
+  font-size: var(--text-meta);
   color: var(--text-dim);
+}
+
+.codex-footer-hint {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.reset-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
 }
 
 .reset-btn {
@@ -1423,16 +1446,67 @@ body,
   border: 1px solid rgba(248, 113, 113, 0.35);
   background: rgba(248, 113, 113, 0.12);
   color: #fca5a5;
-  font-size: 11px;
+  font-size: var(--text-meta);
   cursor: pointer;
+  white-space: nowrap;
 }
 
-/* ==================== Responsive (Mobile First-Class Polish) ==================== */
+.reset-btn.confirm {
+  background: rgba(239, 68, 68, 0.28);
+  border-color: rgba(248, 113, 113, 0.72);
+  color: #fee2e2;
+  font-weight: 700;
+}
+
+.reset-btn.cancel {
+  background: rgba(30, 41, 59, 0.7);
+  border-color: rgba(148, 163, 184, 0.32);
+  color: #e2e8f0;
+}
+
+/* ==================== Responsive (Tablet + Mobile Split) ==================== */
 @media (max-width: 960px) {
   .hide-mobile {
     display: none;
   }
 
+  .card-panel {
+    top: 66px;
+    right: 12px;
+    bottom: 84px;
+    width: min(392px, 48vw);
+  }
+
+  .card-hero {
+    height: 124px;
+  }
+
+  .card-body {
+    gap: 6px;
+    padding: 8px 12px 10px;
+  }
+
+  .radar-grid-layout {
+    grid-template-columns: 148px 1fr;
+    gap: 6px;
+  }
+
+  .radar-svg {
+    max-width: 148px;
+  }
+
+  .codex-modal-backdrop {
+    padding: 16px;
+  }
+
+  .codex-grid {
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 10px;
+    padding: 14px 16px;
+  }
+}
+
+@media (max-width: 640px) {
   .top-bar {
     flex-wrap: nowrap;
     top: max(10px, env(safe-area-inset-top));
@@ -1456,10 +1530,6 @@ body,
     font-size: 13px;
   }
 
-  .brand-sub {
-    display: none;
-  }
-
   .top-actions {
     gap: 5px;
   }
@@ -1468,18 +1538,13 @@ body,
     display: inline-flex;
     align-items: center;
     padding: 6px 9px;
-    font-size: 11px;
+    font-size: var(--text-meta);
     white-space: nowrap;
-  }
-
-  .mileage-label,
-  .codex-label {
-    display: none;
   }
 
   .action-btn {
     padding: 6px 9px;
-    font-size: 11px;
+    font-size: var(--text-meta);
     white-space: nowrap;
   }
 
@@ -1505,32 +1570,28 @@ body,
     padding: 7px 14px;
     gap: 8px;
     white-space: nowrap;
-    font-size: 12px;
+    font-size: var(--text-meta);
   }
 
-  .flight-label {
+  .flight-label,
+  .flight-coords,
+  .skip-btn {
     white-space: nowrap;
-  }
-
-  .flight-coords {
-    white-space: nowrap;
-    font-size: 11px;
   }
 
   .skip-btn {
-    white-space: nowrap;
     padding: 6px 16px;
-    font-size: 12px;
+    font-size: var(--text-meta);
   }
 
-  /* Zero-scroll mobile card: every single piece of info visible without scrolling */
+  /* Mobile bottom-sheet card with balanced image aspect & readable labels */
   .card-panel {
     top: auto;
     left: 8px;
     right: 8px;
     bottom: max(70px, calc(env(safe-area-inset-bottom) + 64px));
     width: auto;
-    max-height: none;
+    max-height: calc(100% - 134px);
     border-radius: 16px;
   }
 
@@ -1539,25 +1600,17 @@ body,
   }
 
   .card-hero {
-    height: 82px;
+    height: 108px;
   }
 
   .card-title-overlay {
     left: 10px;
     right: 10px;
-    bottom: 6px;
-  }
-
-  .card-region {
-    font-size: 10px;
+    bottom: 7px;
   }
 
   .card-title {
-    font-size: 17px;
-  }
-
-  .card-en {
-    font-size: 10px;
+    font-size: 18px;
   }
 
   .card-hero-credit {
@@ -1565,23 +1618,19 @@ body,
   }
 
   .card-body {
-    padding: 7px 10px 8px;
-    gap: 5px;
-    overflow: visible;
+    padding: 8px 10px 9px;
+    gap: 6px;
+    overflow-y: auto;
   }
 
   .card-tagline {
-    font-size: 11.5px;
-    line-height: 1.25;
+    font-size: var(--text-meta);
+    line-height: 1.3;
   }
 
   .card-desc {
-    display: -webkit-box;
     -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    font-size: 11px;
-    line-height: 1.3;
+    line-height: 1.35;
   }
 
   .card-meta-row {
@@ -1590,21 +1639,20 @@ body,
 
   .meta-chip {
     padding: 2px 6px;
-    font-size: 10px;
   }
 
   .radar-wrap {
     padding: 6px 8px;
-    gap: 4px;
+    gap: 5px;
   }
 
   .radar-grid-layout {
-    grid-template-columns: 118px 1fr;
+    grid-template-columns: 126px 1fr;
     gap: 6px;
   }
 
   .radar-svg {
-    max-width: 118px;
+    max-width: 126px;
   }
 
   .radar-metrics-list {
@@ -1612,27 +1660,20 @@ body,
   }
 
   .radar-metric-row {
-    padding: 1px 4px;
-    font-size: 10px;
+    padding: 2px 4px;
   }
 
   .radar-detail {
-    padding: 3px 6px;
-    font-size: 10px;
+    padding: 4px 6px;
   }
 
   .card-footer {
-    padding-top: 5px;
+    padding-top: 6px;
     gap: 6px;
   }
 
-  .card-source {
-    font-size: 10px;
-  }
-
   .share-btn {
-    padding: 4px 9px;
-    font-size: 10.5px;
+    padding: 4px 10px;
   }
 
   .hero-prompt {
@@ -1645,7 +1686,7 @@ body,
   }
 
   .hero-prompt p {
-    font-size: 12px;
+    font-size: var(--text-meta);
   }
 
   .bottom-dock {
@@ -1657,7 +1698,7 @@ body,
 
   .bottom-dock button {
     padding: 9px 14px;
-    font-size: 12.5px;
+    font-size: 13px;
   }
 
   .maplibregl-ctrl-bottom-left {
@@ -1673,5 +1714,39 @@ body,
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
     padding: 12px;
+  }
+
+  .codex-footer {
+    padding: 10px 12px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 560px) {
+  .brand-sub,
+  .mileage-label,
+  .codex-label {
+    display: none;
+  }
+}
+
+/* ==================== Reduced Motion ==================== */
+@media (prefers-reduced-motion: reduce) {
+  .terra-beacon-ring,
+  .card-shimmer,
+  .charging-ring.outer,
+  .charging-ring.middle {
+    animation: none;
+  }
+
+  .card-panel,
+  .codex-modal {
+    animation-duration: 0.01ms;
+  }
+
+  .cloud-puff {
+    transition-duration: 0.01ms !important;
   }
 }

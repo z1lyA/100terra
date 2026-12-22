@@ -28,6 +28,7 @@ export function TopBar({
         className="brand-group brand-btn"
         onClick={onGoHome}
         title="返回首页地球"
+        aria-label="100Terra 地境抽卡，返回首页地球"
       >
         <div className="brand-mark">
           <Globe size={17} />
@@ -62,6 +63,8 @@ export function TopBar({
           className="icon-btn"
           onClick={onToggleMute}
           title={muted ? '开启音效' : '静音'}
+          aria-label={muted ? '开启音效' : '静音'}
+          aria-pressed={muted}
         >
           {muted ? <VolumeX size={16} /> : <Volume2 size={16} />}
         </button>

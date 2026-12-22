@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { Sparkles, MapPin } from 'lucide-react';
 import { RARITY_CONFIG } from '../config/rarity';
 import { formatCoordPair } from '../lib/geo';
@@ -62,9 +63,35 @@ interface MultiSummaryProps {
 }
 
 export function MultiSummary({ results, onFocusCard, onClose }: MultiSummaryProps) {
+  const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+  const prevFocusRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    prevFocusRef.current = document.activeElement as HTMLElement | null;
+    closeBtnRef.current?.focus();
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      prevFocusRef.current?.focus?.();
+    };
+  }, [onClose]);
+
   return (
-    <div className="multi-overlay" role="dialog" aria-label="五连抽战果">
-      <div className="multi-panel">
+    <div
+      className="multi-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-label="五连抽战果"
+      onClick={onClose}
+    >
+      <div className="multi-panel" onClick={(e) => e.stopPropagation()}>
         <div className="multi-header">
           <div>
             <h3>
@@ -72,7 +99,12 @@ export function MultiSummary({ results, onFocusCard, onClose }: MultiSummaryProp
             </h3>
             <p>点击任意卡片即可驱动 3D 地球飞往对应坐标</p>
           </div>
-          <button type="button" className="ghost-btn" onClick={onClose}>
+          <button
+            ref={closeBtnRef}
+            type="button"
+            className="ghost-btn"
+            onClick={onClose}
+          >
             收起
           </button>
         </div>
